@@ -1,0 +1,28 @@
+<%- include('../includes/head.ejs') %>
+    <link rel="stylesheet" href="/css/cart.css">
+    </head>
+
+    <body>
+        <%- include('../includes/navigation.ejs') %>
+            <main>
+                <h1>Checkout</h1>
+                <ul class="cart__item-list">
+                    <% for (let product of cart.items) { %>
+                        <li class="cart__item">
+                            <h1>
+                                <%= product.title %>
+                            </h1>
+                            <h2>Quantity: <%= product.quantity %>
+                            </h2>
+                        </li>
+                    <% } %>
+                </ul>
+                <div class="centered">
+                    <h1>Total: <%= totalSum %></h1>
+                </div>
+                <div class="centered">
+                    <button id="order-btn" class="btn">Order</button>
+                    <h1>Total: <%= totalSum %></h1>
+                </div>
+            </main>
+        <%- include('../includes/end.ejs') %>
