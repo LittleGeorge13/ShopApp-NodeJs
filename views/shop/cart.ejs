@@ -14,7 +14,7 @@
                                 </h1>
                                 <h2>Quantity: <%= product.quantity %>
                                 </h2>
-                                <form action="/cart-delete-item/<%= product._id %>" method="post">
+                                <form action="/cart-delete-item/<%= product.productId %>" method="post">
                                     <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                                     <button class="btn danger" type="submit">Delete</button>
                                 </form>
