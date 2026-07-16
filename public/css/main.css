@@ -263,6 +263,25 @@ form {
   color: white;
 }
 
+.error-box {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 4px;
+    padding: 15px;
+    margin: 20px 0;
+    color: #721c24;
+}
+
+.error-stack {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px;
+    overflow-x: auto;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
 @media (max-width: 767px) {
   .main-header__nav {
     display: none;

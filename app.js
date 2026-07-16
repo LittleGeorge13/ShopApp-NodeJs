@@ -31,7 +31,7 @@ const bodyParser = require('body-parser');
 const app = express();
 
 // CONNECTING TO A DATA BASE
-const MONGODB_URI = `mongodb+srv://${process.env.MONGO_DB_USER}:${process.env.MONGO_DB_PASSWORD}@cluster0.bhrgwvi.mongodb.net/shop?appName=Cluster0`;
+const MONGODB_URI = `mongodb+srv://${process.env.MONGO_DB_USER}:${process.env.MONGO_DB_PASSWORD}@cluster0.bhrgwvi.mongodb.net/${process.env.MONGO_DB_DATABASE}?appName=Cluster0`;
 const session = require('express-session');
 const MongoDBStore = require('connect-mongodb-session')(session);
 const store = new MongoDBStore({
@@ -89,19 +89,17 @@ app.use('/auth', authRoutes);
 
 // Error Routes
 app.use(errorController.get404);
-// app.use((error, req, res, next) => {
-//     res.render('500', {
-//         pageTitle: 'Error!',
-//         path: '/500',
-//         error: error,
-//         isAuthenticated: req.session.isLoggedIn,
-//     });
-// })
+app.use((error, req, res, next) => {
+    res.render('500', {
+        pageTitle: 'Error!',
+        path: '/500',
+        error: error,
+        isAuthenticated: req.session.isLoggedIn,
+    });
+})
 
 mongoose.connect(MONGODB_URI).then(async () => {
-    app.listen(3000, () => {
-        console.log(`Express server running at http://localhost:3000`);
-    });
+    app.listen(process.env.PORT || 3000, () => { console.log(`Server is up`); });
 }).catch(error => {
     throw new Error(error);
 });

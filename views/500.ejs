@@ -4,7 +4,12 @@
 <body>
     <%- include('includes/navigation.ejs') %>
     <h1>Some error occurred!</h1>
-    <p>We're working on fixing this, sorry for the inconvenience!</p>
-    <p><%= error %></p>
+    <div class="error-container">
+        <p>We're working on fixing this, sorry for the inconvenience!</p>
+        <details>
+            <summary>Error Details</summary>
+            <pre><%= error.stack %></pre>
+        </details>
+    </div>
 
 <%- include('includes/end.ejs') %>
